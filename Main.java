@@ -11,10 +11,15 @@ public class Main {
 
             for (Personaje pj : batallon) {
                 pj.gritoBatalla();
-                
+                pj.mostrarInfo();
+                System.out.println();
             }
 
             g1.ataque(m1);
+            m1.ataque(g1);
+            g1.ataque(m1);
+            p1.cura(m1);
+            
             
         
     }

@@ -18,11 +18,13 @@ public class Paladin extends Personaje implements Bendito {
 
     @Override
     public void ataque(Personaje objetivo){
+        notificarAtaque(objetivo);
         objetivo.restaVida(DMG_PALA);
     }
 
     @Override
     public void cura(Personaje objetivo){
+        notificarCura(objetivo);
         objetivo.sumaVida(CURA_PALA);
     }
 
