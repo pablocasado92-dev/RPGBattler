@@ -15,6 +15,7 @@ public class Mago extends Personaje implements Atacar{
 
     @Override
     public void ataque(Personaje objetivo){
+        notificarAtaque(objetivo);
         int dmg;
         if (nivel > 5) 
             dmg = 30;

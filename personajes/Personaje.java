@@ -36,13 +36,28 @@ public abstract class Personaje {
         if(pv<=0)
             System.out.println("Estas muerto");
         else
-            System.out.println("Daño recibido: " + cantidad + " Vida restante: "+getPv());
+            System.out.println("Daño recibido: " + cantidad +" // "+ "Vida restante de " +this.getNombre() +" "+ getPv()+"/100");
     }
 
     protected void sumaVida(int cantidad){
-        if((pv+=cantidad)>100)
-            pv=100;
+        System.out.print("PV restaurados "+cantidad);
+        if((pv+cantidad)>100)
+           this.pv=100;
         else
-            pv+=cantidad;
+           this.pv+=cantidad;
+        System.out.println(" // Vida restante de "+this.getNombre() +" "+ getPv()+"/100");
+    }
+
+    public void notificarAtaque(Personaje objetivo){
+        System.out.println(this.getNombre()+" ataca a "+objetivo.getNombre());
+    }
+    public void notificarCura(Personaje objetivo){
+        System.out.println(this.getNombre()+" cura a "+objetivo.getNombre());
+    }
+
+    public void mostrarInfo(){
+        System.out.println("Nombre pj: "+ this.nombre);
+        System.out.println("Nivel: "+ this.nivel);
+        System.out.println("PV: "+this.pv+"/100");
     }
 }

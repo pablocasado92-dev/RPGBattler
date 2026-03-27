@@ -16,7 +16,9 @@ public class Guerrero extends Personaje implements Atacar{
     }
     @Override
     public void ataque(Personaje objetivo){
+        notificarAtaque(objetivo);
         objetivo.restaVida(DMG_GUERRERO);
+        
         
     }
 
